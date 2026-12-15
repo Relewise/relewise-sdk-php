@@ -13,8 +13,10 @@ class ProductRecentlyPurchasedByCompanyFilter extends Filter implements JsonSeri
     public ?DateTime $sinceUtc;
     /** The companies that should be evaluated in this filter. */
     public array $companyIds;
-    /** The time in minutes from which a Product should have been viewed by any of the companies to be included by the filter. */
+    /** The number of minutes to look back for matching purchases. */
     public ?int $sinceMinutesAgo;
+    /** Match each variant by its own purchase history. Products without variants use the product purchase history. Requires company variant purchase tracking to be enabled for the dataset. */
+    public bool $matchByVariant;
     
     public static function create(DateTime $sinceUtc, bool $negated = false) : ProductRecentlyPurchasedByCompanyFilter
     {
@@ -42,6 +44,10 @@ class ProductRecentlyPurchasedByCompanyFilter extends Filter implements JsonSeri
         if (array_key_exists("sinceMinutesAgo", $arr))
         {
             $result->sinceMinutesAgo = $arr["sinceMinutesAgo"];
+        }
+        if (array_key_exists("matchByVariant", $arr))
+        {
+            $result->matchByVariant = $arr["matchByVariant"];
         }
         return $result;
     }
@@ -81,10 +87,17 @@ class ProductRecentlyPurchasedByCompanyFilter extends Filter implements JsonSeri
         return $this;
     }
     
-    /** The time in minutes from which a Product should have been viewed by any of the companies to be included by the filter. */
+    /** The number of minutes to look back for matching purchases. */
     function setSinceMinutesAgo(?int $sinceMinutesAgo)
     {
         $this->sinceMinutesAgo = $sinceMinutesAgo;
+        return $this;
+    }
+    
+    /** Match each variant by its own purchase history. Products without variants use the product purchase history. Requires company variant purchase tracking to be enabled for the dataset. */
+    function setMatchByVariant(bool $matchByVariant)
+    {
+        $this->matchByVariant = $matchByVariant;
         return $this;
     }
     
@@ -115,6 +128,10 @@ class ProductRecentlyPurchasedByCompanyFilter extends Filter implements JsonSeri
         if (isset($this->sinceMinutesAgo))
         {
             $result["sinceMinutesAgo"] = $this->sinceMinutesAgo;
+        }
+        if (isset($this->matchByVariant))
+        {
+            $result["matchByVariant"] = $this->matchByVariant;
         }
         if (isset($this->negated))
         {
