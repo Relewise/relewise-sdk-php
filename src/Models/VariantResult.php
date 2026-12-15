@@ -14,6 +14,10 @@ class VariantResult
     public ?float $salesPrice;
     /** Contains engagement signals recorded for the current user on this variant. Populated when requested via UserEngagement. */
     public ?ProductEngagementData $userEngagement;
+    /** Purchase information for this variant when requested and the current company or its parent has purchased it. */
+    public ?VariantCompanyPurchaseInfo $purchasedByUserCompany;
+    /** Purchase information for this variant and the current user, when requested and known. */
+    public ?VariantPurchaseInfo $purchasedByUser;
     
     public static function create(string $variantId, int $rank) : VariantResult
     {
@@ -73,6 +77,14 @@ class VariantResult
         if (array_key_exists("userEngagement", $arr))
         {
             $result->userEngagement = ProductEngagementData::hydrate($arr["userEngagement"]);
+        }
+        if (array_key_exists("purchasedByUserCompany", $arr))
+        {
+            $result->purchasedByUserCompany = VariantCompanyPurchaseInfo::hydrate($arr["purchasedByUserCompany"]);
+        }
+        if (array_key_exists("purchasedByUser", $arr))
+        {
+            $result->purchasedByUser = VariantPurchaseInfo::hydrate($arr["purchasedByUser"]);
         }
         return $result;
     }
@@ -168,6 +180,20 @@ class VariantResult
     function setUserEngagement(?ProductEngagementData $userEngagement)
     {
         $this->userEngagement = $userEngagement;
+        return $this;
+    }
+    
+    /** Purchase information for this variant when requested and the current company or its parent has purchased it. */
+    function setPurchasedByUserCompany(?VariantCompanyPurchaseInfo $purchasedByUserCompany)
+    {
+        $this->purchasedByUserCompany = $purchasedByUserCompany;
+        return $this;
+    }
+    
+    /** Purchase information for this variant and the current user, when requested and known. */
+    function setPurchasedByUser(?VariantPurchaseInfo $purchasedByUser)
+    {
+        $this->purchasedByUser = $purchasedByUser;
         return $this;
     }
 }

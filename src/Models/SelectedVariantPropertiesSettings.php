@@ -13,6 +13,10 @@ class SelectedVariantPropertiesSettings
     public ?array $specificationKeys;
     /** Determines whether UserEngagement should be populated when results are mapped. */
     public bool $userEngagement;
+    /** Include purchase information for this variant for the current company and its parent. Setting this to true on a dataset without company variant purchase tracking enabled results in a validation error. Contact Relewise to enable this B2B feature for your dataset. */
+    public bool $purchasedByUserCompanyInfo;
+    /** Include the current user's purchase information for this variant. */
+    public bool $purchasedByUserInfo;
     
     public static function create() : SelectedVariantPropertiesSettings
     {
@@ -62,6 +66,14 @@ class SelectedVariantPropertiesSettings
         if (array_key_exists("userEngagement", $arr))
         {
             $result->userEngagement = $arr["userEngagement"];
+        }
+        if (array_key_exists("purchasedByUserCompanyInfo", $arr))
+        {
+            $result->purchasedByUserCompanyInfo = $arr["purchasedByUserCompanyInfo"];
+        }
+        if (array_key_exists("purchasedByUserInfo", $arr))
+        {
+            $result->purchasedByUserInfo = $arr["purchasedByUserInfo"];
         }
         return $result;
     }
@@ -146,6 +158,20 @@ class SelectedVariantPropertiesSettings
     function setUserEngagement(bool $userEngagement)
     {
         $this->userEngagement = $userEngagement;
+        return $this;
+    }
+    
+    /** Include purchase information for this variant for the current company and its parent. Setting this to true on a dataset without company variant purchase tracking enabled results in a validation error. Contact Relewise to enable this B2B feature for your dataset. */
+    function setPurchasedByUserCompanyInfo(bool $purchasedByUserCompanyInfo)
+    {
+        $this->purchasedByUserCompanyInfo = $purchasedByUserCompanyInfo;
+        return $this;
+    }
+    
+    /** Include the current user's purchase information for this variant. */
+    function setPurchasedByUserInfo(bool $purchasedByUserInfo)
+    {
+        $this->purchasedByUserInfo = $purchasedByUserInfo;
         return $this;
     }
 }

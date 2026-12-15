@@ -11,8 +11,10 @@ class ProductRecentlyPurchasedByUserParentCompanyFilter extends Filter implement
     public string $typeDefinition = "Relewise.Client.Requests.Filters.ProductRecentlyPurchasedByUserParentCompanyFilter, Relewise.Client";
     /** The time from which a Product should have been bought by any of the companies to be included by the filter. */
     public ?DateTime $sinceUtc;
-    /** The time in minutes from which a Product should have been viewed by any of the companies to be included by the filter. */
+    /** The number of minutes to look back for matching purchases. */
     public ?int $sinceMinutesAgo;
+    /** Match each variant by its own purchase history. Products without variants use the product purchase history. Requires company variant purchase tracking to be enabled for the dataset. */
+    public bool $matchByVariant;
     
     public static function create(bool $negated = false) : ProductRecentlyPurchasedByUserParentCompanyFilter
     {
@@ -32,6 +34,10 @@ class ProductRecentlyPurchasedByUserParentCompanyFilter extends Filter implement
         {
             $result->sinceMinutesAgo = $arr["sinceMinutesAgo"];
         }
+        if (array_key_exists("matchByVariant", $arr))
+        {
+            $result->matchByVariant = $arr["matchByVariant"];
+        }
         return $result;
     }
     
@@ -42,10 +48,17 @@ class ProductRecentlyPurchasedByUserParentCompanyFilter extends Filter implement
         return $this;
     }
     
-    /** The time in minutes from which a Product should have been viewed by any of the companies to be included by the filter. */
+    /** The number of minutes to look back for matching purchases. */
     function setSinceMinutesAgo(?int $sinceMinutesAgo)
     {
         $this->sinceMinutesAgo = $sinceMinutesAgo;
+        return $this;
+    }
+    
+    /** Match each variant by its own purchase history. Products without variants use the product purchase history. Requires company variant purchase tracking to be enabled for the dataset. */
+    function setMatchByVariant(bool $matchByVariant)
+    {
+        $this->matchByVariant = $matchByVariant;
         return $this;
     }
     
@@ -72,6 +85,10 @@ class ProductRecentlyPurchasedByUserParentCompanyFilter extends Filter implement
         if (isset($this->sinceMinutesAgo))
         {
             $result["sinceMinutesAgo"] = $this->sinceMinutesAgo;
+        }
+        if (isset($this->matchByVariant))
+        {
+            $result["matchByVariant"] = $this->matchByVariant;
         }
         if (isset($this->negated))
         {
